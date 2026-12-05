@@ -102,7 +102,9 @@ these notes explain the rules it is built on, so a rename keeps them.
   examples that run (never `ignore`). `--all-targets` does not run
   doc tests, so the `test` recipe runs `--doc` explicitly.
 - Android: the sample's instrumented test exercises the real FFI
-  surface on the x86_64 emulator. JVM unit tests against the host
+  surface on the x86_64 emulator. It runs locally only, never in CI:
+  GitHub Linux runners have no hardware acceleration and the
+  emulator never boots there. JVM unit tests against the host
   `.so` are deliberately not in v1: they need a host `.so` plus JNA
   on the JVM and a separate generation step.
 - Emulator: stop it when done (`~/stop-emulator.sh` on the dev VM).

@@ -141,11 +141,15 @@ Do not downgrade the NDK below r28 without adding the
 
 One workflow per stage, all on `push` / `pull_request` to `main`:
 `check` (fmt, clippy, licenses, lint, detekt, ktlint), `test` (Rust
-tests, doc, instrumented test on an x86_64 emulator), `build` (AAR +
+tests, doc), `build` (AAR +
 sample APK, 16K check, AAR artifact),
 `audit` (weekly `cargo audit`), `release` (tag `v*` builds the AAR
 and attaches it to a GitHub Release). Dependabot runs weekly for
 cargo, gradle, and GitHub Actions.
+
+Instrumented tests (`:sample:connectedDebugAndroidTest`) run locally on
+the dev VM emulator only, not in CI: GitHub Linux runners have no
+hardware acceleration, so the emulator never boots there.
 
 ## Publishing
 
