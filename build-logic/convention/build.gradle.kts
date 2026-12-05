@@ -11,3 +11,23 @@ dependencies {
     implementation("com.android.library:com.android.library.gradle.plugin:9.5.3")
     implementation("org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin:2.4.20")
 }
+
+// The AGP/Kotlin plugin markers above pull old versions of these
+// libraries into this project's own dependency tree, and GitHub's
+// dependency graph captures it — that is where the remaining
+// Dependabot alerts come from (the main build's pins do not reach
+// here). Force the patched versions on every configuration.
+// Keep in step with the pins in the root build.gradle.kts.
+configurations.configureEach {
+    resolutionStrategy {
+        force(
+            "com.google.guava:guava:33.7.2-jre",
+            "org.bouncycastle:bcprov-jdk18on:1.85",
+            "org.bouncycastle:bcpkix-jdk18on:1.85",
+            "org.bitbucket.b_c:jose4j:0.9.6",
+            "org.jdom:jdom2:2.0.6.1",
+            "org.apache.commons:commons-lang3:3.18.0",
+            "org.apache.httpcomponents:httpclient:4.5.14",
+        )
+    }
+}
