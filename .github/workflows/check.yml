@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain
+      - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
       - uses: Swatinem/rust-cache@v2
@@ -40,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain
+      - uses: dtolnay/rust-toolchain@stable
       - uses: taiki-e/install-action@cargo-deny
       - run: cargo deny check licenses
 
@@ -54,7 +54,7 @@ jobs:
           java-version: "17"
       - uses: android-actions/setup-android@v3
       - run: yes | sdkmanager "ndk;30.0.16248370" "platforms;android-37" "build-tools;37.0.0"
-      - uses: dtolnay/rust-toolchain
+      - uses: dtolnay/rust-toolchain@stable
       - run: rustup target add aarch64-linux-android x86_64-linux-android
       - run: cargo install cargo-ndk --version 4.1.2 --locked
       - uses: gradle/actions/wrapper-validation@v6
