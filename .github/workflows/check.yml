@@ -52,7 +52,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
       - run: yes | sdkmanager "ndk;30.0.16248370" "platforms;android-37" "build-tools;37.0.0"
       - uses: dtolnay/rust-toolchain
       - run: rustup target add aarch64-linux-android x86_64-linux-android
