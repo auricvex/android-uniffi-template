@@ -153,10 +153,15 @@ abstract class CargoNdkBuildTask : DefaultTask() {
         abis.get().forEach { abi -> args += listOf("-t", abi) }
         args +=
             listOf(
-                "-P", apiLevel.get().toString(),
-                "-o", jniLibsDir.get().asFile.absolutePath,
-                "build", "-p", "android-uniffi-template",
-                "--release", "--locked",
+                "-P",
+                apiLevel.get().toString(),
+                "-o",
+                jniLibsDir.get().asFile.absolutePath,
+                "build",
+                "-p",
+                "android-uniffi-template",
+                "--release",
+                "--locked",
             )
         execOperations.exec {
             workingDir(rootDir.get())
@@ -223,16 +228,26 @@ abstract class GenerateUniffiBindingsTask : DefaultTask() {
             workingDir(rootDir.get())
             environment("PATH", "$home/.cargo/bin:${System.getenv("PATH")}")
             commandLine(
-                cargoBinary(), "run", "--release", "--locked",
-                "-p", "android-uniffi-template", "--bin", "uniffi-bindgen",
-                "--", "generate",
-                "--library", inputSo.get().asFile.absolutePath,
-                "--language", "kotlin",
+                cargoBinary(),
+                "run",
+                "--release",
+                "--locked",
+                "-p",
+                "android-uniffi-template",
+                "--bin",
+                "uniffi-bindgen",
+                "--",
+                "generate",
+                "--library",
+                inputSo.get().asFile.absolutePath,
+                "--language",
+                "kotlin",
                 // NOTE: do NOT pass --config here. In UniFFI 0.33
                 // --config expects a global config file; the per-crate
                 // uniffi.toml is read automatically in library mode.
                 "--no-format",
-                "--out-dir", outputDir.get().asFile.absolutePath,
+                "--out-dir",
+                outputDir.get().asFile.absolutePath,
             )
         }
     }
@@ -240,7 +255,11 @@ abstract class GenerateUniffiBindingsTask : DefaultTask() {
 
 val cargoNdkBuild =
     tasks.register<CargoNdkBuildTask>("cargoNdkBuild") {
-        rootDir.set(layout.projectDirectory.dir("..").asFile.absolutePath)
+        rootDir.set(
+            layout.projectDirectory
+                .dir("..")
+                .asFile.absolutePath,
+        )
         rustCrateDir.set(layout.projectDirectory.dir("../rust/android-uniffi-template"))
         workspaceCargoToml.set(layout.projectDirectory.file("../Cargo.toml"))
         cargoLock.set(layout.projectDirectory.file("../Cargo.lock"))
@@ -254,7 +273,11 @@ val cargoNdkBuild =
 
 val generateUniffiBindings =
     tasks.register<GenerateUniffiBindingsTask>("generateUniffiBindings") {
-        rootDir.set(layout.projectDirectory.dir("..").asFile.absolutePath)
+        rootDir.set(
+            layout.projectDirectory
+                .dir("..")
+                .asFile.absolutePath,
+        )
         inputSo.set(cargoNdkBuild.flatMap { it.jniLibsDir.file("x86_64/libandroid_uniffi_template.so") })
         uniffiToml.set(layout.projectDirectory.file("../rust/android-uniffi-template/uniffi.toml"))
         outputDir.set(layout.buildDirectory.dir("generated/uniffi"))
