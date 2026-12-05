@@ -30,6 +30,15 @@ detekt {
     buildUponDefaultConfig = true
 }
 
+// ktlint 1.5.0 still bundles logback 1.3.14, which Dependabot flags
+// (8 alerts). Force the patched line; ktlint 1.5 runs on slf4j 2.x,
+// which logback 1.5.x requires.
+configurations.named("ktlint") {
+    resolutionStrategy {
+        force("ch.qos.logback:logback-classic:1.5.34", "ch.qos.logback:logback-core:1.5.34")
+    }
+}
+
 ktlint {
     android.set(true)
     filter {
