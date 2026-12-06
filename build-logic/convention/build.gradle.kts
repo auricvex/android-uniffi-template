@@ -9,7 +9,7 @@ dependencies {
     // libs.versions.toml [versions] agp together.
     implementation("com.android.application:com.android.application.gradle.plugin:9.5.3")
     implementation("com.android.library:com.android.library.gradle.plugin:9.5.3")
-    implementation("org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin:2.4.20")
+    implementation("org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin:2.5.0")
 }
 
 // The AGP/Kotlin plugin markers above pull old versions of these
